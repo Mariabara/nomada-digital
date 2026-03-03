@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>El Arte de Ser Nómada Digital | María Barja Sáez</title>
+    <meta name="description" content="Descubre cómo transformar tu carrera al entorno remoto. Estrategias, datos y el mapa táctico para lograr la libertad geográfica total.">
+    <meta name="keywords" content="nómada digital, trabajo remoto, libertad financiera, marketing digital, mentoría">
+    <meta name="author" content="María Barja Sáez">
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
+
+    <meta property="og:title" content="El Arte de Ser Nómada Digital">
+    <meta property="og:description" content="Estrategias y datos reales para transformar tu carrera al entorno remoto.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=1200&q=80">
+    <meta property="og:url" content="https://symphonious-meringue-0fb0a6.netlify.app">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        // 6. SISTEMA DE DISEÑO (Variables CSS representadas en Tailwind)
+                        brand: {
+                            dark: 'var(--color-dark)',
+                            light: 'var(--color-light)',
+                            accent: 'var(--color-accent)',
+                            coral: 'var(--color-coral)'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --color-dark: #0f172a;
+            --color-light: #f8fafc;
+            --color-accent: #fbbf24;
+            --color-coral: #e11d48;
+        }
+        
+        /* 8. Margen de compensación para la navegación fija */
+        section { scroll-margin-top: 100px; }
+        
+        /* 10. Transiciones suaves globales */
+        .glass-nav { background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.1); }
+        
+        /* Ocultar barra de scroll en el menú off-canvas */
+        .no-scroll { overflow: hidden; }
+    </style>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "headline": "El Arte de Ser Nómada Digital",
+          "author": { "@type": "Person", "name": "María Barja Sáez" },
+          "image": "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=1200&q=80",
+          "publisher": { "@type": "Organization", "name": "Nómada Academy" }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            { "@type": "Question", "name": "¿Qué es un nómada digital?", "acceptedAnswer": { "@type": "Answer", "text": "Un profesional que utiliza tecnologías de la comunicación para trabajar de forma remota." } },
+            { "@type": "Question", "name": "¿Necesito conocimientos técnicos?", "acceptedAnswer": { "@type": "Answer", "text": "No inicialmente. Habilidades como el copywriting o la gestión de proyectos son altamente demandadas." } }
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+<body class="bg-brand-light text-slate-800 font-sans antialiased">
+
+    <header class="fixed top-0 w-full z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="#" class="text-white font-serif text-2xl font-bold tracking-tight">
+                    Nómada<span class="text-brand-coral">.</span>
+                </a>
+                <button id="menuBtn" class="text-white hover:text-brand-accent focus:outline-none transition-colors" aria-label="Abrir menú">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div id="overlay" class="fixed inset-0 bg-black/70 z-40 hidden transition-opacity opacity-0 backdrop-blur-sm"></div>
+    <nav id="offCanvasMenu" class="fixed top-0 right-0 h-full w-80 bg-brand-dark shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+        <div class="p-6 flex justify-end">
+            <button id="closeBtn" class="text-gray-400 hover:text-white focus:outline-none transition-colors" aria-label="Cerrar menú">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        <ul class="flex flex-col gap-6 px-10 mt-8 text-xl font-medium">
+            <li><a href="#hero" class="text-white hover:text-brand-accent transition-colors menu-link">El Concepto</a></li>
+            <li><a href="#datos" class="text-white hover:text-brand-accent transition-colors menu-link">Mercado y Datos</a></li>
+            <li><a href="#estrategia" class="text-white hover:text-brand-accent transition-colors menu-link">Metodología</a></li>
+            <li><a href="#autoridad" class="text-white hover:text-brand-accent transition-colors menu-link">La Mentora</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="hero" class="relative w-full h-[85vh] flex items-center justify-center overflow-hidden bg-brand-dark">
+            <div id="parallax-bg" class="absolute inset-0 w-full h-[120%] bg-[url('https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=1920&q=80')] bg-cover bg-center opacity-40"></div>
+            
+            <div class="relative z-10 text-center px-4 max-w-4xl mx-auto mt-10">
+                <p class="text-brand-accent font-semibold tracking-widest uppercase mb-4 text-sm md:text-base">El fin de la oficina tradicional</p>
+                <h1 class="text-5xl md:text-7xl font-serif font-bold text-white leading-tight mb-6 drop-shadow-lg">
+                    El mundo es tu <span class="text-brand-coral italic">oficina</span>.
+                </h1>
+                <p class="text-lg md:text-xl text-gray-200 mb-0 font-light max-w-2xl mx-auto">
+                    Diseña una carrera digital que te permita ser dueño de tu tiempo, tus ingresos y tu ubicación geográfica.
+                </p>
+            </div>
+            
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+                <svg class="w-6 h-6 text-white/70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+            </div>
+        </section>
+
+        <section id="datos" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-serif font-bold text-brand-dark mb-4">La Revolución en Datos</h2>
+                <div class="w-20 h-1 bg-brand-coral mx-auto rounded-full"></div>
+                <p class="mt-6 text-gray-600 max-w-2xl mx-auto text-lg">El trabajo remoto no es una tendencia pasajera, es un cambio de paradigma económico basado en habilidades de alto valor.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="bg-white p-6 rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100 hover:shadow-2xl transition-shadow duration-300">
+                    <h3 class="text-xl font-bold text-center mb-6 text-slate-800">El Perfil del Nómada (Habilidades Clave)</h3>
+                    <div class="relative h-80 w-full flex justify-center">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100 hover:shadow-2xl transition-shadow duration-300">
+                    <h3 class="text-xl font-bold text-center mb-6 text-slate-800">Crecimiento del Empleo Remoto (2019-2024)</h3>
+                    <div class="relative h-80 w-full flex justify-center">
+                        <canvas id="barChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="estrategia" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <article class="bg-white p-10 rounded-3xl shadow-lg border-b-4 border-transparent hover:border-brand-coral hover:-translate-y-2 transition-all duration-300 group">
+                    <span class="text-4xl mb-6 block group-hover:scale-110 transition-transform">🕊️</span>
+                    <h3 class="text-2xl font-bold text-brand-dark mb-4">Libertad Absoluta</h3>
+                    <p class="text-gray-600 leading-relaxed">Trabaja enfocado por objetivos desde un café en Roma o desde el sofá de tu casa. Tú dictas el cuándo y el dónde.</p>
+                </article>
+                <article class="bg-white p-10 rounded-3xl shadow-lg border-b-4 border-transparent hover:border-brand-accent hover:-translate-y-2 transition-all duration-300 group">
+                    <span class="text-4xl mb-6 block group-hover:scale-110 transition-transform">🌍</span>
+                    <h3 class="text-2xl font-bold text-brand-dark mb-4">Ingresos Globales</h3>
+                    <p class="text-gray-600 leading-relaxed">Desvincula tu salario de tu economía local. Aprende a captar clientes internacionales y facturar en divisas fuertes.</p>
+                </article>
+                <article class="bg-white p-10 rounded-3xl shadow-lg border-b-4 border-transparent hover:border-brand-dark hover:-translate-y-2 transition-all duration-300 group">
+                    <span class="text-4xl mb-6 block group-hover:scale-110 transition-transform">🔥</span>
+                    <h3 class="text-2xl font-bold text-brand-dark mb-4">Red de Contactos</h3>
+                    <p class="text-gray-600 leading-relaxed">Rodéate de inconformistas. Accede a un ecosistema privado de profesionales que ya viven en sus propios términos.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="autoridad" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 mb-20">
+            <div class="bg-slate-900 rounded-[3rem] overflow-hidden shadow-2xl relative">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-brand-coral opacity-20 blur-[100px] rounded-full pointer-events-none"></div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2">
+                    <div class="p-10 lg:p-16 flex flex-col justify-center">
+                        <span class="text-brand-accent font-bold tracking-wider uppercase text-sm mb-4 block">Experiencia y Autoridad</span>
+                        <h2 class="text-3xl md:text-5xl font-serif font-bold text-white mb-8">Conoce a tu Mentora</h2>
+                        
+                        <div class="space-y-6 text-gray-300 text-lg font-light leading-relaxed">
+                            <p><strong>Hola, soy María Barja.</strong> Hace 5 años, mi vida se resumía en un cubículo, un café frío y la constante sensación de que los mejores años se escapaban entre reuniones interminables.</p>
+                            
+                            <p>Me decían que la seguridad de un contrato presencial era el máximo premio. Un día dije "basta". Invertí en formarme en <span class="text-white font-medium border-b border-brand-coral pb-1">habilidades digitales de alto valor</span> y pasé de la incertidumbre a facturar trabajando desde Lisboa, Tailandia y mi propio salón.</p>
+                            
+                            <p>Hoy, dirijo mi propia agencia. Mi misión es ahorrarte los meses de ensayo y error, entregándote el mapa táctico para que construyas una carrera bajo tus propias reglas.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="relative h-96 lg:h-auto">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1000&q=80" alt="María Barja - Mentora Nómada Digital" class="absolute inset-0 w-full h-full object-cover object-center grayscale hover:grayscale-0 transition-all duration-700">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-brand-dark w-full pt-20 pb-10 border-t border-slate-800 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            
+            <blockquote class="max-w-3xl mx-auto mb-16">
+                <p class="text-2xl md:text-3xl font-serif text-gray-300 italic leading-snug">
+                    "El mundo es un libro y aquellos que no viajan solo leen una página."
+                </p>
+                <footer class="mt-6 text-brand-accent tracking-widest uppercase text-sm font-bold">— San Agustín</footer>
+            </blockquote>
+            
+            <div class="w-full h-px bg-gradient-to-r from-transparent via-slate-700 to-transparent mb-10"></div>
+            
+            <div class="flex flex-col items-center justify-center space-y-4">
+                <a href="#" class="text-3xl font-serif font-bold text-white hover:text-brand-coral transition-colors">
+                    Nómada<span class="text-brand-coral">.</span>
+                </a>
+                <p class="text-slate-400">
+                    &copy; <span id="currentYear"></span>. Diseñado y desarrollado por 
+                    <a href="https://symphonious-meringue-0fb0a6.netlify.app" class="text-white hover:text-brand-accent underline decoration-brand-accent underline-offset-4 transition-colors font-medium">María Barja Sáez</a>.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. LÓGICA DEL MENÚ OFF-CANVAS
+        const menuBtn = document.getElementById('menuBtn');
+        const closeBtn = document.getElementById('closeBtn');
+        const offCanvasMenu = document.getElementById('offCanvasMenu');
+        const overlay = document.getElementById('overlay');
+        const body = document.body;
+        const menuLinks = document.querySelectorAll('.menu-link');
+
+        function openMenu() {
+            offCanvasMenu.classList.remove('translate-x-full');
+            overlay.classList.remove('hidden');
+            // Pequeño retraso para que la transición de opacidad funcione
+            setTimeout(() => overlay.classList.remove('opacity-0'), 10);
+            body.classList.add('no-scroll'); // Bloqueo de scroll
+        }
+
+        function closeMenu() {
+            offCanvasMenu.classList.add('translate-x-full');
+            overlay.classList.add('opacity-0');
+            setTimeout(() => overlay.classList.add('hidden'), 300);
+            body.classList.remove('no-scroll');
+        }
+
+        menuBtn.addEventListener('click', openMenu);
+        closeBtn.addEventListener('click', closeMenu);
+        overlay.addEventListener('click', closeMenu);
+        
+        // Cerrar menú al hacer clic en un enlace
+        menuLinks.forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
+
+        // 2. EFECTO PARALLAX EN EL HERO
+        window.addEventListener('scroll', () => {
+            const parallaxBg = document.getElementById('parallax-bg');
+            let scrollPosition = window.pageYOffset;
+            // Solo aplicar si estamos en la parte superior para rendimiento
+            if (scrollPosition < window.innerHeight) {
+                parallaxBg.style.transform = `translateY(${scrollPosition * 0.4}px)`;
+            }
+        });
+
+        // 3. ACTUALIZACIÓN DEL AÑO EN FOOTER
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // 4. INICIALIZACIÓN DE CHART.JS (Visualización de Datos)
+        document.addEventListener("DOMContentLoaded", function() {
+            
+            // Configuración general de fuentes para los gráficos
+            Chart.defaults.font.family = "'Inter', sans-serif";
+            Chart.defaults.color = '#64748b';
+
+            // Gráfico de Radar (Habilidades)
+            const ctxRadar = document.getElementById('radarChart').getContext('2d');
+            new Chart(ctxRadar, {
+                type: 'radar',
+                data: {
+                    labels: ['Adaptabilidad', 'Gestión de Tiempo', 'Comunicación', 'Marketing/Ventas', 'Tecnología'],
+                    datasets: [{
+                        label: 'Nivel Requerido',
+                        data: [90, 85, 75, 80, 70],
+                        backgroundColor: 'rgba(225, 29, 72, 0.2)', // brand-coral con transparencia
+                        borderColor: '#e11d48',
+                        pointBackgroundColor: '#fbbf24', // brand-accent
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#e11d48',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: 'rgba(0,0,0,0.1)' },
+                            grid: { color: 'rgba(0,0,0,0.1)' },
+                            pointLabels: { font: { size: 12, weight: 'bold' } },
+                            ticks: { display: false, min: 0, max: 100 }
+                        }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+
+            // Gráfico de Barras (Crecimiento)
+            const ctxBar = document.getElementById('barChart').getContext('2d');
+            new Chart(ctxBar, {
+                type: 'bar',
+                data: {
+                    labels: ['2020', '2021', '2022', '2023', '2024'],
+                    datasets: [{
+                        label: 'Millones de Profesionales Remotos',
+                        data: [15, 28, 35, 42, 50],
+                        backgroundColor: '#0f172a', // brand-dark
+                        borderRadius: 6,
+                        hoverBackgroundColor: '#fbbf24' // brand-accent
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { beginAtZero: true, grid: { borderDash: [5, 5] } },
+                        x: { grid: { display: false } }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { backgroundColor: '#0f172a', titleFont: { size: 14 }, bodyFont: { size: 14 }, padding: 12 }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
